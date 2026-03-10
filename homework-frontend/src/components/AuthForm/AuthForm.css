@@ -1,0 +1,67 @@
+@import "../reset/reset.css";
+
+.main { 
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  background: #0e1621;
+  height: 100vh;
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 500px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #1c2733;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: #ffffff;
+}
+
+.inputContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  row-gap: 24px;
+  margin-bottom: 24px;
+  color: #ffffff;
+}
+
+input {
+  padding: 14px;
+  background-color: #244A7F0F;
+  border: 1px solid gray;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #ffffff;
+  outline: none;
+}
+
+input:focus {
+  border: 1px solid #FFFFFF;
+}
+
+button {
+  background: none;
+  border: 0px;
+  cursor: pointer;
+  font-size: 16px;
+  color: #2aabee;
+}
+
+.authBtn, .registerBtn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  background-color: #2aabee;
+  color: white;
+  margin-bottom: 16px;
+}
