@@ -1,6 +1,6 @@
-@import "../reset/reset.css";
+@import "../../reset.css";
 
-.main { 
+.main {
   display: flex;
   justify-content: center;
   flex-direction: column;
@@ -37,7 +37,7 @@
 
 input {
   padding: 14px;
-  background-color: #244A7F0F;
+  background-color: #244a7f0f;
   border: 1px solid gray;
   border-radius: 10px;
   font-size: 16px;
@@ -46,7 +46,7 @@ input {
 }
 
 input:focus {
-  border: 1px solid #FFFFFF;
+  border: 1px solid #ffffff;
 }
 
 button {
@@ -57,7 +57,8 @@ button {
   color: #2aabee;
 }
 
-.authBtn, .registerBtn {
+.authBtn,
+.registerBtn {
   width: 100%;
   padding: 14px;
   border-radius: 10px;

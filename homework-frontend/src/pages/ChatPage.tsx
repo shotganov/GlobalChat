@@ -1,5 +1,5 @@
-import { Chat } from "../components/Chat/Chat"
+import { Chat } from "../components/Chat/Chat";
 
 export const ChatPage = () => {
-  return <Chat />
-}
+  return <Chat />;
+};

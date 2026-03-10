@@ -1,5 +1,5 @@
-import { AuthForm } from "../components/AuthForm/AuthForm"
+import { AuthForm } from "../components/AuthForm/AuthForm";
 
 export const AuthPage = () => {
-  return <AuthForm />
-}
+  return <AuthForm />;
+};

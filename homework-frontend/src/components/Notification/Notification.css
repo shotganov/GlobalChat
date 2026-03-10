@@ -1,4 +1,4 @@
-@import "../reset/reset.css";
+@import "../../reset.css";
 
 .error {
   position: fixed;

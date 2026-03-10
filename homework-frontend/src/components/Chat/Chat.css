@@ -1,14 +1,11 @@
-@import "../reset/reset.css";
+@import "../../reset.css";
 
 .chatPage {
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: stretch;
-  background: linear-gradient(180deg,
-      #1b2a3d 0%,
-      #131e2f 40%,
-      #0c1522 100%);
+  background: linear-gradient(180deg, #1b2a3d 0%, #131e2f 40%, #0c1522 100%);
 }
 
 .chatContainer {
@@ -32,7 +29,6 @@
   padding: 0 16px;
   flex-shrink: 0;
 }
-
 
 .chatTitle {
   margin: 0;
@@ -86,4 +82,45 @@
 
 .sendBtn:hover {
   background: #229ed9;
+}
+
+.messageRow {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.messageBubble {
+  max-width: 60%;
+  background: #1c2733;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.messageUser {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2aabee;
+}
+
+.messageText {
+  font-size: 14px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.messageRow.own {
+  justify-content: flex-end;
+}
+
+.messageBubble.own {
+  background: #2aabee;
+  border-radius: 16px;
+}
+
+.messageBubble.own .messageUser {
+  display: none;
 }

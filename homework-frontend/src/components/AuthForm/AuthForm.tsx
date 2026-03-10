@@ -1,56 +1,56 @@
-import { useState, useEffect } from "react"
-import { useAppDispatch, useAppSelector } from "../../app/hooks"
-import { selectIsLogin, selectAuthNotification } from "../../app/selectors"
-import { register, auth } from "../../app/thunks"
-import { Notification } from "../Notification/Notification"
-import "./AuthForm.css"
-import { setAuthNotification } from "../../features/user/userSlice"
-import { useNavigate } from "react-router"
+import { useState, useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { selectIsLogin, selectAuthNotification } from "../../app/selectors";
+import { registerUser, loginUser } from "../../app/thunks";
+import { Notification } from "../Notification/Notification";
+import { setAuthNotification } from "../../features/userSlice";
+import { useNavigate } from "react-router";
+import "./AuthForm.css";
 
 export const AuthForm = () => {
-  const dispatch = useAppDispatch()
-  const [login, setLogin] = useState("")
-  const [password, setPassword] = useState("")
-  const [isLogin, setIsLogin] = useState(true)
-  const notification = useAppSelector(selectAuthNotification)
-  const isUserLogin = useAppSelector(selectIsLogin)
-  const navigate = useNavigate()
+  const dispatch = useAppDispatch();
+  const [login, setLogin] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLogin, setIsLogin] = useState(true);
+  const notification = useAppSelector(selectAuthNotification);
+  const isUserLogin = useAppSelector(selectIsLogin);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    if (!notification) return
+    if (!notification) return;
 
     const notify = setTimeout(() => {
-      dispatch(setAuthNotification(null))
-    }, 3000)
+      dispatch(setAuthNotification(null));
+    }, 3000);
 
-    return () => clearTimeout(notify)
-  }, [notification, dispatch])
+    return () => clearTimeout(notify);
+  }, [notification, dispatch]);
 
   useEffect(() => {
-    if (isUserLogin) navigate("/chat")
-  }, [navigate, isUserLogin])
+    if (isUserLogin) navigate("/chat");
+  }, [navigate, isUserLogin]);
 
   function changeIsLogin(value: boolean) {
-    setPassword("")
-    setLogin("")
-    setIsLogin(value)
+    setPassword("");
+    setLogin("");
+    setIsLogin(value);
   }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
+    e.preventDefault();
 
     if (!login.trim() || !password.trim()) {
-      dispatch(setAuthNotification("Заполните все поля"))
-      return
+      dispatch(setAuthNotification("Заполните все поля"));
+      return;
     }
 
     if (isLogin) {
-      await dispatch(auth({ login, password }))
+      await dispatch(loginUser({ login, password }));
     } else {
-      await dispatch(register({ login, password }))
-      setIsLogin(true)
+      await dispatch(registerUser({ login, password }));
+      changeIsLogin(true);
     }
-  }
+  };
 
   return (
     <div className="main">
@@ -92,5 +92,5 @@ export const AuthForm = () => {
       </form>
       {notification !== null && <Notification value={notification} />}
     </div>
-  )
-}
+  );
+};
