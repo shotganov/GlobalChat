@@ -64,7 +64,7 @@ export const loginUser = createAsyncThunk(
       dispatch(setUserName(login));
       dispatch(setAuthNotification("Login success"));
 
-      localStorage.setItem("token", result.token);
+      if (result.token) localStorage.setItem("token", result.token);
       localStorage.setItem("username", login);
     } catch (error) {
       dispatch(setIsAuth(false));

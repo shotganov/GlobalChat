@@ -10,7 +10,8 @@ import {
 import { setChatNotification } from "../../features/chatSlices";
 import { Notification } from "../Notification/Notification";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
-import { setToken, setUserName } from "../../features/userSlice";
+import { setIsAuth, setToken, setUserName } from "../../features/userSlice";
+import { useNavigate } from "react-router";
 import "./Chat.css";
 
 export const Chat = () => {
@@ -20,6 +21,7 @@ export const Chat = () => {
   const token = useAppSelector(selectToken);
   const notification = useAppSelector(selectChatNotification);
   const username = useAppSelector(selectUserName);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!notification) return;
@@ -35,14 +37,14 @@ export const Chat = () => {
     const savedToken = localStorage.getItem("token");
     const savedUsername = localStorage.getItem("username");
 
-    if (savedToken) {
+    if (savedToken && savedUsername) {
       dispatch(setToken(savedToken));
-    }
-
-    if (savedUsername) {
       dispatch(setUserName(savedUsername));
+      dispatch(setIsAuth(true));
+    } else {
+      navigate("/");
     }
-  }, [dispatch]);
+  }, [dispatch, navigate]);
 
   useEffect(() => {
     if (!token) return;
@@ -57,13 +59,13 @@ export const Chat = () => {
   }, [token, dispatch]);
 
   function sendMsg() {
-    if (value.trim() !== "") {
-      dispatch(sendChatMessage({ token, value }));
-      setValue("");
-      return;
-    } else {
+    if (!value.trim()) {
       dispatch(setChatNotification("Поля не должны быть пустыми!"));
+      return;
     }
+
+    dispatch(sendChatMessage({ token, value }));
+    setValue("");
   }
 
   return (
@@ -74,23 +76,25 @@ export const Chat = () => {
         </header>
 
         <div className="chatMessages">
-          {messages &&
-            messages.map((message, ind) => {
-              return (
-                <Message
-                  key={ind}
-                  username={message.username}
-                  body={message.body}
-                  isOwn={message.username === username}
-                />
-              );
-            })}
+          {messages.map((message, ind) => {
+            return (
+              <Message
+                key={ind}
+                username={message.username}
+                body={message.body}
+                isOwn={message.username === username}
+              />
+            );
+          })}
         </div>
 
         <div className="chatInputArea">
           <input
             value={value}
             onChange={e => setValue(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === "Enter") sendMsg();
+            }}
             className="chatInput"
             type="text"
             placeholder="Написать сообщение..."

@@ -1,9 +1,14 @@
 import { useState, useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
-import { selectIsLogin, selectAuthNotification } from "../../app/selectors";
+import { selectIsAuth, selectAuthNotification } from "../../app/selectors";
 import { registerUser, loginUser } from "../../app/thunks";
 import { Notification } from "../Notification/Notification";
-import { setAuthNotification } from "../../features/userSlice";
+import {
+  setAuthNotification,
+  setToken,
+  setUserName,
+  setIsAuth,
+} from "../../features/userSlice";
 import { useNavigate } from "react-router";
 import "./AuthForm.css";
 
@@ -13,7 +18,7 @@ export const AuthForm = () => {
   const [password, setPassword] = useState("");
   const [isLogin, setIsLogin] = useState(true);
   const notification = useAppSelector(selectAuthNotification);
-  const isUserLogin = useAppSelector(selectIsLogin);
+  const isUserAuth = useAppSelector(selectIsAuth);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -27,8 +32,18 @@ export const AuthForm = () => {
   }, [notification, dispatch]);
 
   useEffect(() => {
-    if (isUserLogin) navigate("/chat");
-  }, [navigate, isUserLogin]);
+    if (isUserAuth) {
+      navigate("/chat");
+      return;
+    }
+
+    const savedToken = localStorage.getItem("token");
+    const savedUsername = localStorage.getItem("username");
+
+    if (savedToken) dispatch(setToken(savedToken));
+    if (savedUsername) dispatch(setUserName(savedUsername));
+    if (savedToken && savedUsername) dispatch(setIsAuth(true));
+  }, [isUserAuth, dispatch, navigate]);
 
   function changeIsLogin(value: boolean) {
     setPassword("");
