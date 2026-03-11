@@ -111,7 +111,7 @@ export const fetchMessages = createAsyncThunk(
   async ({ token }: Token, { dispatch, rejectWithValue }) => {
     try {
       dispatch(setChatState("loading"));
-      const result = await request("/chats", {
+      const result = await request("/chat", {
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`,

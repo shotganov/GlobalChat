@@ -6,7 +6,6 @@ import {
   selectToken,
   selectChatNotification,
   selectUserName,
-  selectChatStatus,
 } from "../../app/selectors";
 import { setChatNotification } from "../../features/chatSlices";
 import { Notification } from "../Notification/Notification";
@@ -21,7 +20,6 @@ export const Chat = () => {
   const token = useAppSelector(selectToken);
   const notification = useAppSelector(selectChatNotification);
   const username = useAppSelector(selectUserName);
-  const chatStatus = useAppSelector(selectChatStatus);
 
   useEffect(() => {
     if (!notification) return;
