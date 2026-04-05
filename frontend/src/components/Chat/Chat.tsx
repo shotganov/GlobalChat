@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Message } from "../Message/Message";
 import { fetchMessages, sendChatMessage } from "../../app/thunks";
+import { VirtualScroll } from "../VirtualScroll/VirtualScroll";
 import {
   selectMessage,
   selectToken,
@@ -75,18 +76,21 @@ export const Chat = () => {
           <h1 className="chatTitle">Глобальный чат</h1>
         </header>
 
-        <div className="chatMessages">
-          {messages.map((message, ind) => {
-            return (
-              <Message
-                key={ind}
-                username={message.username}
-                body={message.body}
-                isOwn={message.username === username}
-              />
-            );
-          })}
-        </div>
+        <VirtualScroll
+          className="chatMessages"
+          items={messages}
+          followOutput
+          estimateItemHeight={72}
+          itemGap={12}
+          contentPadding={16}
+          renderItem={message => (
+            <Message
+              username={message.username}
+              body={message.body}
+              isOwn={message.username === username}
+            />
+          )}
+        />
 
         <div className="chatInputArea">
           <input

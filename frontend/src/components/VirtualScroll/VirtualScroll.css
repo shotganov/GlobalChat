@@ -1,0 +1,12 @@
+.virtualScroll {
+  position: relative;
+  overflow-y: auto;
+  overflow-anchor: none;
+}
+
+.virtualScrollInner {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
